@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassUAmiNe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Press Start 2P', cursive;
+            background: url('https://i.imgur.com/Tjv1iD8.png') repeat;
+            color: #fff;
+        }
+        header {
+            background-color: #1b1b1b;
+            padding: 20px;
+            text-align: center;
+        }
+        header h1 {
+            color: #4caf50;
+            font-size: 32px;
+            text-shadow: 2px 2px #000;
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: #333;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 15px 25px;
+            display: inline-block;
+            cursor: pointer;
+        }
+        nav a:hover {
+            background-color: #4caf50;
+            transition: 0.3s;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: rgba(0,0,0,0.7);
+            border-radius: 10px;
+        }
+        button {
+            font-family: 'Press Start 2P', cursive;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: #4caf50;
+            color: #fff;
+            font-size: 12px;
+        }
+        button:hover {
+            background-color: #66ff66;
+        }
+        input {
+            font-family: 'Press Start 2P', cursive;
+            padding: 5px;
+            margin: 5px 0;
+            width: 100%;
+            box-sizing: border-box;
+            border-radius: 5px;
+            border: none;
+        }
+        .panel {
+            display: none;
+        }
+        .show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>ClassUAmiNe</h1>
+</header>
+<nav>
+    <a onclick="showPage('home')">Головна</a>
+    <a onclick="showPage('login')">Вхід</a>
+    <a onclick="showPage('register')">Реєстрація</a>
+    <a onclick="showPage('panel')">Панель</a>
+</nav>
+<div class="container">
+    <div id="home" class="panel show">
+        <h2>Ласкаво просимо на ClassUAmiNe!</h2>
+        <p>Створи свій сервер Minecraft для Java, Bedrock або Crossplay. Насолоджуйся грою з друзями 24/7!</p>
+        <button onclick="showPage('register')">Створити акаунт</button>
+    </div>
+    <div id="login" class="panel">
+        <h2>Вхід</h2>
+        <input type="text" id="loginUser" placeholder="Ім'я користувача">
+        <input type="password" id="loginPass" placeholder="Пароль">
+        <button onclick="login()">Увійти</button>
+    </div>
+    <div id="register" class="panel">
+        <h2>Реєстрація</h2>
+        <input type="text" id="regUser" placeholder="Ім'я користувача">
+        <input type="password" id="regPass" placeholder="Пароль">
+        <button onclick="register()">Зареєструватися</button>
+    </div>
+    <div id="panel" class="panel">
+        <h2>Панель сервера</h2>
+        <p>Виберіть тип сервера:</p>
+        <button onclick="alert('Java Server буде створено!')">Java</button>
+        <button onclick="alert('Bedrock Server буде створено!')">Bedrock</button>
+        <button onclick="alert('Crossplay Server буде створено!')">Crossplay</button>
+        <p>Список серверів буде тут після запуску.</p>
+    </div>
+</div>
+<script>
+function showPage(page) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('show'));
+    document.getElementById(page).classList.add('show');
+}
+
+// Тимчасове зберігання користувачів (для тесту)
+let users = {};
+
+function register() {
+    let user = document.getElementById('regUser').value;
+    let pass = document.getElementById('regPass').value;
+    if(user && pass) {
+        if(users[user]) { alert('Користувач вже існує!'); return; }
+        users[user] = pass;
+        alert('Реєстрація успішна!');
+        showPage('login');
+    } else alert('Заповніть всі поля!');
+}
+
+function login() {
+    let user = document.getElementById('loginUser').value;
+    let pass = document.getElementById('loginPass').value;
+    if(users[user] && users[user] === pass) {
+        alert('Вхід успішний!');
+        showPage('panel');
+    } else alert('Невірне ім\'я користувача або пароль');
+}
+</script>
+</body>
+</html>
